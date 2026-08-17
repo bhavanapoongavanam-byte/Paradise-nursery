@@ -1,0 +1,263 @@
+import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
+import { addToCart } from "./CartSlice";
+import "./ProductList.css";
+
+const plantCategories = [
+  {
+    name: "Indoor Plants",
+    plants: [
+      {
+        id: 1,
+        name: "Snake Plant",
+        price: 499,
+        image:
+          "https://images.unsplash.com/photo-1593482892290-f54927ae2b2a?auto=format&fit=crop&w=500&q=80",
+      },
+      {
+        id: 2,
+        name: "ZZ Plant",
+        price: 599,
+        image:
+          "https://images.unsplash.com/photo-1632207691144-643d2f146e44?auto=format&fit=crop&w=500&q=80",
+      },
+      {
+        id: 3,
+        name: "Peace Lily",
+        price: 449,
+        image:
+          "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?auto=format&fit=crop&w=500&q=80",
+      },
+      {
+        id: 4,
+        name: "Rubber Plant",
+        price: 549,
+        image:
+          "https://images.unsplash.com/photo-1604762524889-3e2fcc145683?auto=format&fit=crop&w=500&q=80",
+      },
+      {
+        id: 5,
+        name: "Spider Plant",
+        price: 399,
+        image:
+          "https://images.unsplash.com/photo-1572688484438-313a6e50c333?auto=format&fit=crop&w=500&q=80",
+      },
+      {
+        id: 6,
+        name: "Aloe Vera",
+        price: 349,
+        image:
+          "https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=500&q=80",
+      },
+    ],
+  },
+
+  {
+    name: "Flowering Plants",
+    plants: [
+      {
+        id: 7,
+        name: "Anthurium",
+        price: 699,
+        image:
+          "https://images.unsplash.com/photo-1598880940080-ff9a29891b85?auto=format&fit=crop&w=500&q=80",
+      },
+      {
+        id: 8,
+        name: "African Violet",
+        price: 499,
+        image:
+          "https://images.unsplash.com/photo-1459151517102-78f38985b745?auto=format&fit=crop&w=500&q=80",
+      },
+      {
+        id: 9,
+        name: "Orchid",
+        price: 799,
+        image:
+          "https://images.unsplash.com/photo-1567922045116-2a00fae2ed03?auto=format&fit=crop&w=500&q=80",
+      },
+      {
+        id: 10,
+        name: "Begonia",
+        price: 449,
+        image:
+          "https://images.unsplash.com/photo-1597055181300-4a6f9f2a1c9c?auto=format&fit=crop&w=500&q=80",
+      },
+      {
+        id: 11,
+        name: "Jasmine",
+        price: 399,
+        image:
+          "https://images.unsplash.com/photo-1597848212624-e19f32d3f5a1?auto=format&fit=crop&w=500&q=80",
+      },
+      {
+        id: 12,
+        name: "Gerbera",
+        price: 299,
+        image:
+          "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=500&q=80",
+      },
+    ],
+  },
+
+  {
+    name: "Tropical Plants",
+    plants: [
+      {
+        id: 13,
+        name: "Monstera",
+        price: 799,
+        image:
+          "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=500&q=80",
+      },
+      {
+        id: 14,
+        name: "Calathea",
+        price: 649,
+        image:
+          "https://images.unsplash.com/photo-1600411833111-7a4c0c9e9d9d?auto=format&fit=crop&w=500&q=80",
+      },
+      {
+        id: 15,
+        name: "Bird of Paradise",
+        price: 899,
+        image:
+          "https://images.unsplash.com/photo-1616762480153-4e5c9e4d2f31?auto=format&fit=crop&w=500&q=80",
+      },
+      {
+        id: 16,
+        name: "Philodendron",
+        price: 699,
+        image:
+          "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=500&q=80",
+      },
+      {
+        id: 17,
+        name: "Areca Palm",
+        price: 749,
+        image:
+          "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=500&q=80",
+      },
+      {
+        id: 18,
+        name: "Croton",
+        price: 549,
+        image:
+          "https://images.unsplash.com/photo-1597055181300-4a6f9f2a1c9c?auto=format&fit=crop&w=500&q=80",
+      },
+    ],
+  },
+];
+
+function Navbar() {
+  const totalQuantity = useSelector(
+    (state) => state.cart.totalQuantity
+  );
+
+  return (
+    <nav className="navbar">
+      <div className="nav-logo">
+        🌿 Paradise Nursery
+      </div>
+
+      <div className="nav-links">
+        <Link to="/">Home</Link>
+        <Link to="/products">Plants</Link>
+
+        <Link to="/cart" className="cart-link">
+          🛒 Cart
+          <span className="cart-count">
+            {totalQuantity}
+          </span>
+        </Link>
+      </div>
+    </nav>
+  );
+}
+
+function ProductList() {
+  const dispatch = useDispatch();
+
+  const cartItems = useSelector(
+    (state) => state.cart.items
+  );
+
+  const [addedProducts, setAddedProducts] = useState([]);
+
+  const handleAddToCart = (plant) => {
+    dispatch(addToCart(plant));
+
+    setAddedProducts((previous) => [
+      ...previous,
+      plant.id,
+    ]);
+  };
+
+  const isAdded = (id) => {
+    return (
+      addedProducts.includes(id) ||
+      cartItems.some((item) => item.id === id)
+    );
+  };
+
+  return (
+    <div className="product-page">
+      <Navbar />
+
+      <div className="product-header">
+        <p>EXPLORE OUR COLLECTION</p>
+        <h1>Paradise Nursery Plants</h1>
+        <span>
+          Find beautiful plants to make your home greener.
+        </span>
+      </div>
+
+      {plantCategories.map((category) => (
+        <section
+          className="plant-category"
+          key={category.name}
+        >
+          <h2>{category.name}</h2>
+
+          <div className="plant-grid">
+            {category.plants.map((plant) => (
+              <div
+                className="plant-card"
+                key={plant.id}
+              >
+                <img
+                  src={plant.image}
+                  alt={plant.name}
+                  className="plant-image"
+                />
+
+                <div className="plant-details">
+                  <h3>{plant.name}</h3>
+
+                  <p className="plant-price">
+                    ₹{plant.price}
+                  </p>
+
+                  <button
+                    className="add-cart-button"
+                    disabled={isAdded(plant.id)}
+                    onClick={() =>
+                      handleAddToCart(plant)
+                    }
+                  >
+                    {isAdded(plant.id)
+                      ? "Added to Cart ✓"
+                      : "Add to Cart"}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+export default ProductList;
